@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://summerr-min.github.io/fitluna_seo/sitemap.xml
