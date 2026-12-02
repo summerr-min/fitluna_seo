@@ -1,0 +1,473 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FITLUNA | 한·영 상품 페이지 SEO</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="https://summerr-min.github.io/minha_portfolio/dist/projects/fitluna-seo/assets/portfolio.css">
+<link rel="canonical" href="https://summerr-min.github.io/minha_portfolio/dist/projects/fitluna-seo/">
+</head>
+<body>
+<div class="progress" aria-hidden="true"><span id="prog"></span></div>
+<div class="wrap">
+<header class="hero">
+  <div class="hero-text">
+  <p class="eyebrow">FITLUNA · SEO · JSON-LD · 다국어</p>
+  <h1>FITLUNA<br>한·영 상품 페이지 SEO</h1>
+  <p class="lead">같은 상품을 한국어와 영어로 소개하고, Google이 상품 정보를 읽을 수 있도록 구조를 정리했습니다. 배포 전후 리치 결과를 비교하고 두 페이지가 Google 검색 목록에 등록된 것을 확인했습니다.</p>
+  <p class="cta">
+    <a class="btn" href="https://summerr-min.github.io/fitluna_seo/ko/">상품 페이지 보기 ↗</a>
+    <a class="btn line" href="https://github.com/summerr-min/fitluna_seo">코드 보기</a>
+    <a class="btn line" href="https://summerr-min.github.io/minha_portfolio/dist/#project-fitluna-seo">프로젝트 목록</a>
+  </p>
+  <ul class="tags">
+    <li>시맨틱 마크업</li><li>메타·OG·canonical</li><li>JSON-LD</li><li>hreflang 다국어</li><li>sitemap·robots</li><li>리치 결과 테스트</li><li>서치 콘솔</li><li>AI 활용</li>
+  </ul>
+  </div>
+  <div class="mock" aria-hidden="true">
+    <div class="browser"><div class="bar"><i></i><i></i><i></i><span>fitluna_seo/ko/</span></div><img src="https://summerr-min.github.io/minha_portfolio/dist/projects/fitluna-seo/assets/fitluna-desktop.png" alt=""></div>
+    <div class="phone"><img src="https://summerr-min.github.io/minha_portfolio/dist/projects/fitluna-seo/assets/fitluna-mobile.png" alt=""></div>
+  </div>
+  <div class="tldr">
+    <p class="tldr-h">30초 요약</p>
+    <ol>
+      <li><b>만든 것</b> 한·영 상품 상세 페이지에 JSON-LD, hreflang, 사이트맵 적용</li>
+      <li><b>부딪힌 문제</b> 배포 전 임시 이미지 주소로 <span class="bad">오류 3개</span> → 주소 교체·배포 뒤 URL 검사에서 한·영 상품 페이지 각각 유효 3개</li>
+      <li><b>배운 것</b> 검사 도구가 "틀렸다"고 해도 코드가 틀린 건 아닐 수 있다 → 오류를 펼쳐 실제 값을 확인하는 습관</li>
+      <li><b>확인한 것</b> 한·영 상품 페이지 Google 색인(검색 목록 등록) 확인 · 한국어 모바일 Lighthouse SEO 100점</li>
+    </ol>
+  </div>
+  <dl class="meta">
+    <div><dt>검증 기간</dt><dd>2026.11.20 ~ 2026.12.02</dd></div>
+    <div><dt>역할</dt><dd>기획·마크업·검증 (1인)</dd></div>
+    <div><dt>도구</dt><dd>HTML·CSS·JS, Claude, 구글 검사 도구</dd></div>
+    <div><dt>결과물</dt><dd><a href="https://summerr-min.github.io/fitluna_seo/">FITLUNA 상품 사이트</a></dd></div>
+  </dl>
+  <div class="roles">
+    <p class="roles-h">단계별 담당</p>
+    <ol class="rolebar">
+      <li class="me">기획<small>나</small></li>
+      <li class="me">디자인 결정<small>나</small></li>
+      <li class="ai">코드 초안<small>AI</small></li>
+      <li class="me">검사·수정<small>나 + AI</small></li>
+      <li class="me">배포·측정<small>나</small></li>
+    </ol>
+  </div>
+  <p class="small-note">※ FITLUNA는 연습용으로 만든 가칭 브랜드이고, 가격·배송 정보는 예시입니다.</p>
+</header>
+
+<div class="layout">
+<nav class="toc" aria-label="목차">
+  <b>목차</b>
+  <ol>
+    <li><a href="#why">왜 만들었나</a></li>
+    <li><a href="#role">내가 한 것 / AI가 한 것</a></li>
+    <li><a href="#s1">상품 페이지 마크업</a></li>
+    <li><a href="#s2">메타 정보와 JSON-LD</a></li>
+    <li><a href="#s3">리치 결과 테스트 1차 — 실패</a></li>
+    <li><a href="#s4">원인 찾고 고치기</a></li>
+    <li><a href="#s5">영어판과 현지화</a></li>
+    <li><a href="#s6">sitemap·robots</a></li>
+    <li><a href="#s7">배포</a></li>
+    <li><a href="#s8">리치 결과 테스트 2차</a></li>
+    <li><a href="#s9">서치 콘솔 등록·색인</a></li>
+    <li><a href="#s10">품질 측정</a></li>
+    <li><a href="#result">결과 정리</a></li>
+    <li><a href="#learn">배운 점</a></li>
+  </ol>
+</nav>
+<div class="content">
+
+<section id="why">
+  <h2><span class="no">00</span>왜 만들었나</h2>
+  <p>채용 공고 우대사항에 <b>SEO</b>, <b>JSON-LD 적용과 검증</b>, <b>크롤링·색인</b>, <b>다국어</b>가 있었습니다. 처음 들어 보는 말이 많아서, 직접 상품 페이지 하나를 만들고 끝까지 검사해 보기로 했습니다.</p>
+  <div class="box think">
+    <p class="label">내가 정한 기준</p>
+    <ul>
+      <li>이 프로젝트에서는 <b>검색엔진이 읽기 좋은 HTML 구조</b>와 검증 과정에 집중했습니다.</li>
+      <li>결과는 직접 확인한 것만 적는다. 안 된 것도 안 됐다고 적는다.</li>
+      <li>가짜 리뷰·별점처럼 없는 정보는 넣지 않는다.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="role">
+  <h2><span class="no">ROLE</span>내가 한 것 / AI가 한 것</h2>
+  <table>
+    <thead><tr><th>나</th><th>AI (Claude)</th></tr></thead>
+    <tbody>
+      <tr><td>주제 선정 (채용 공고 우대사항 분석)</td><td>용어 설명, 진행 순서 제안</td></tr>
+      <tr><td>참고할 화면 구성 선택, 디자인 확정</td><td>HTML·CSS·JS 코드 초안</td></tr>
+      <tr><td>"가짜 리뷰 안 넣기", "화면에 없는 정보 안 넣기" 원칙</td><td>JSON-LD 초안, 문법·FAQ 일치 자동 검사</td></tr>
+      <tr><td>구글 도구 실행·캡처, 결과 해석</td><td>오류 원인 설명, 수정 코드 제안</td></tr>
+      <tr><td>번역 용어 최종 확인</td><td>영어 번역 초안</td></tr>
+      <tr><td>배포·서치 콘솔 등록</td><td>업로드 안내서 작성</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section id="s1" class="step">
+  <h2><span class="no">01</span>상품 페이지 마크업</h2>
+  <p><span class="who me">나</span>구조와 문구 방향 결정, 화면 확인 <span class="who ai">AI</span>코드 초안</p>
+  <p>처음 버전은 사진·이름·가격·FAQ만 있어서 데모인 걸 감안해도 허전했습니다. 실제 소셜커머스 상세 페이지의 <b>화면 구성만</b> 참고해서(문구·이미지는 가져오지 않음) 사진 슬라이더, 할인가, 쿠폰, 탭 메뉴, 사이즈표, 모바일 하단 구매 바를 더했습니다.</p>
+  <div class="pair">
+    <figure><img src="https://summerr-min.github.io/minha_portfolio/dist/projects/fitluna-seo/assets/fitluna-desktop.png" alt="PC 화면 1440px 상품 상세 페이지" loading="lazy"><figcaption>PC (1440px)</figcaption></figure>
+    <figure><img src="https://summerr-min.github.io/minha_portfolio/dist/projects/fitluna-seo/assets/fitluna-ko-390.png" alt="모바일 화면 390px 상품 상세 페이지" loading="lazy"><figcaption>모바일 (390px)</figcaption></figure>
+  </div>
+  <h3>검색엔진이 읽기 쉽게 쓴 태그</h3>
+  <table>
+    <thead><tr><th>화면 요소</th><th>쓴 태그</th><th>이유</th></tr></thead>
+    <tbody>
+      <tr><td>경로 (홈 › 레그웨어 › 상품)</td><td><code>nav</code> + <code>ol</code></td><td>순서가 있는 목록이라서</td></tr>
+      <tr><td>정가 12,900원</td><td><code>del</code></td><td>"지워진 가격"이라는 뜻을 기계도 알게</td></tr>
+      <tr><td>배송·적립·교환</td><td><code>dl</code> <code>dt</code> <code>dd</code></td><td>"항목 이름 : 내용" 짝</td></tr>
+      <tr><td>사이즈표</td><td><code>table</code> <code>caption</code> <code>th scope</code></td><td>화면낭독기가 "키, 150~165"처럼 읽게</td></tr>
+      <tr><td>자주 묻는 질문</td><td><code>details</code> <code>summary</code></td><td>JS 없이 접고 펼치기</td></tr>
+      <tr><td>모바일 옵션 창</td><td><code>dialog</code></td><td>키보드·화면낭독기 기본 지원</td></tr>
+    </tbody>
+  </table>
+  <div class="box problem">
+    <p class="label">문제</p>
+    <p>PC 화면에서 사진 위 "1 / 3" 번호가 썸네일 줄 아래로 내려가 있었습니다.</p>
+  </div>
+  <div class="box solve">
+    <p class="label">해결</p>
+    <p>PC용 위치 규칙을 썼는데, 그보다 <b>뒤에 있던 기본 규칙이 덮어쓰고</b> 있었습니다(CSS는 나중에 쓴 것이 이김). PC용 규칙을 파일 맨 끝으로 옮겨 해결했습니다.</p>
+  </div>
+</section>
+
+<section id="s2" class="step">
+  <h2><span class="no">02</span>메타 정보와 JSON-LD</h2>
+  <p><span class="who me">나</span>넣을 정보 결정, 규칙 확인 <span class="who ai">AI</span>코드 초안·문법 검사</p>
+  <p><b>JSON-LD</b>는 "이 페이지는 상품이고, 이름은 무엇, 가격은 얼마"를 검색엔진에게 정해진 형식으로 알려 주는 코드입니다. 화면에는 안 보이고 <code>&lt;head&gt;</code> 안에 들어갑니다.</p>
+<pre data-file="ko/index.html — &lt;head&gt; 안 JSON-LD"><code>&lt;script type="application/ld+json"&gt;
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    { "@type": "Product",        ... 상품 이름·사진·가격·배송 },
+    { "@type": "BreadcrumbList", ... 홈 › 레그웨어 › 상품 },
+    { "@type": "FAQPage",        ... 화면의 FAQ 3개와 같은 문구 }
+  ]
+}
+&lt;/script&gt;</code></pre>
+  <div class="box think">
+    <p class="label">고민한 점</p>
+    <ul>
+      <li>FAQ 문구는 화면과 글자 하나까지 똑같이 맞추고, 코드로 자동 비교해 일치를 확인했습니다. (구글 규칙: 화면에 없는 내용은 넣지 않기)</li>
+      <li>별점·리뷰를 넣으면 검색 결과가 더 눈에 띄지만, 실제 리뷰가 없으므로 넣지 않았습니다.</li>
+      <li>아직 배포 주소가 없어 주소 자리를 <code>BASE_URL</code>로 비워 두었습니다. (→ 03에서 문제가 됨)</li>
+    </ul>
+  </div>
+  <p>그 밖에 <code>title</code>, <code>description</code>, <code>canonical</code>(대표 주소), OG 태그(카톡·SNS 공유 미리보기)를 넣었습니다.</p>
+</section>
+
+<section id="s3" class="step">
+  <h2><span class="no">03</span>리치 결과 테스트 1차 — 실패</h2>
+  <p><span class="who me">나</span>테스트 실행·캡처</p>
+  <p>구글 <b>리치 결과 테스트</b>는 검색 결과에 가격이나 탐색경로 같은 정보를 표시할 수 있는지 확인하는 도구입니다. 배포 전에는 한국어 상품 HTML을 <b>코드</b> 탭에 붙여 넣었습니다. 아래는 배송기간과 반품정책을 추가하고 실제 주소를 적용하기 전에 다시 검사한 결과입니다.</p>
+  <figure><img src="https://summerr-min.github.io/minha_portfolio/dist/projects/fitluna-seo/%EA%B8%B0%EB%A1%9D/%EC%BA%A1%EC%B2%98/03_%EC%BD%94%EB%93%9C%EC%9E%85%EB%A0%A5_%EC%9E%AC%EA%B2%80%EC%82%AC.png" alt="리치 결과 테스트 코드 탭에 HTML을 붙여 넣은 화면" loading="lazy"><figcaption>배포 전 다시 확인한 HTML 입력 화면</figcaption></figure>
+  <figure><img src="https://summerr-min.github.io/minha_portfolio/dist/projects/fitluna-seo/%EA%B8%B0%EB%A1%9D/%EC%BA%A1%EC%B2%98/03_%EC%BD%94%EB%93%9C%EC%9E%AC%EA%B2%80%EC%82%AC_%EC%A0%84%EC%B2%B4.png" alt="코드 재검사 결과: 항목 3개 감지, 일부 항목이 잘못됨" loading="lazy"><figcaption>코드 재검사 결과 · 항목 3개 감지, 일부 항목이 잘못됨</figcaption></figure>
+  <table>
+    <thead><tr><th>항목</th><th>결과</th></tr></thead>
+    <tbody>
+      <tr><td>제품 스니펫</td><td class="ok">유효 (선택 항목 경고 2개)</td></tr>
+      <tr><td>판매자 목록</td><td class="bad">잘못됨 (이미지 URL 오류 3개, 반품비 선택 경고 1개)</td></tr>
+      <tr><td>탐색경로</td><td class="ok">유효</td></tr>
+      <tr><td>FAQ</td><td>목록에 없음 (아래 설명)</td></tr>
+    </tbody>
+  </table>
+  <div class="two">
+    <figure><img src="https://summerr-min.github.io/minha_portfolio/dist/projects/fitluna-seo/%EA%B8%B0%EB%A1%9D/%EC%BA%A1%EC%B2%98/03_%EC%BD%94%EB%93%9C%EC%9E%AC%EA%B2%80%EC%82%AC_%ED%8C%90%EB%A7%A4%EC%9E%90_%EC%9D%B4%EB%AF%B8%EC%A7%80.png" alt="판매자 목록 상세: image 입력란의 URL이 잘못되었다는 오류 3개" loading="lazy"><figcaption>판매자 목록 · 임시 이미지 주소 3개 오류</figcaption></figure>
+    <figure><img src="https://summerr-min.github.io/minha_portfolio/dist/projects/fitluna-seo/%EA%B8%B0%EB%A1%9D/%EC%BA%A1%EC%B2%98/03_%EC%BD%94%EB%93%9C%EC%9E%AC%EA%B2%80%EC%82%AC_%ED%8C%90%EB%A7%A4%EC%9E%90_%EB%B0%98%ED%92%88%EB%B9%84.png" alt="판매자 목록 상세: 반품비 필드 returnFees 누락 선택 경고" loading="lazy"><figcaption>판매자 목록 · 반품비 정보 없음 (선택 경고 1개)</figcaption></figure>
+  </div>
+  <div class="two">
+    <figure><img src="https://summerr-min.github.io/minha_portfolio/dist/projects/fitluna-seo/%EA%B8%B0%EB%A1%9D/%EC%BA%A1%EC%B2%98/03_%EC%BD%94%EB%93%9C%EC%9E%AC%EA%B2%80%EC%82%AC_%EC%A0%9C%ED%92%88.png" alt="제품 스니펫 상세: 유효한 항목 1개, 별점과 리뷰 누락 선택 경고 2개" loading="lazy"><figcaption>제품 스니펫 · 유효 1개, 별점·리뷰 선택 경고 2개</figcaption></figure>
+    <figure><img src="https://summerr-min.github.io/minha_portfolio/dist/projects/fitluna-seo/%EA%B8%B0%EB%A1%9D/%EC%BA%A1%EC%B2%98/03_%EC%BD%94%EB%93%9C%EC%9E%AC%EA%B2%80%EC%82%AC_%ED%83%90%EC%83%89%EA%B2%BD%EB%A1%9C.png" alt="탐색경로 상세: 유효한 항목 1개" loading="lazy"><figcaption>탐색경로 · 유효 1개</figcaption></figure>
+  </div>
+</section>
+
+<section id="s4" class="step">
+  <h2><span class="no">04</span>원인 찾고 고치기</h2>
+  <div class="box problem">
+    <p class="label">빨간 오류 3개 · 필수 항목</p>
+    <p>"image 입력란의 URL이 잘못되었습니다" × 3</p>
+  </div>
+  <div class="box think">
+    <p class="label">고민</p>
+    <p>사진 파일은 분명히 있는데 왜 잘못됐다고 할까? 펼친 화면을 보니 주소가 <code>https://BASE_URL/assets/...</code> 였습니다. 배포 전이라 비워 둔 임시값이 <b>진짜 주소 형식이 아니라서</b> 생긴 문제였습니다.</p>
+  </div>
+  <div class="box solve">
+    <p class="label">해결</p>
+    <p>임시 주소를 배포 주소로 바꿔 사이트를 공개한 뒤, <b>URL 방식으로 다시 테스트</b>해 이미지 오류가 사라졌는지 확인하기로 했습니다. → <a href="#s8">08에서 확인</a></p>
+  </div>
+
+  <div class="box think">
+    <p class="label">최초 코드 검사 · 선택 항목 경고 4개에 대한 판단</p>
+    <table>
+      <thead><tr><th>경고</th><th>판단</th><th>한 일</th></tr></thead>
+      <tbody>
+        <tr><td>배송기간 <code>deliveryTime</code><br>반품정책 <code>hasMerchantReturnPolicy</code></td><td class="ok">추가</td><td>화면에 "오늘 출발", "7일 이내 교환"이 이미 있었음. 단, 배송기간은 <b>도착일</b>도 필요해서 화면 문구에 "1~2일 내 도착 (예시)"를 <b>먼저</b> 넣고 JSON-LD에 추가</td></tr>
+        <tr><td>별점 <code>aggregateRating</code><br>리뷰 <code>review</code></td><td class="warn">일부러 비움</td><td>실제 리뷰가 없는데 넣으면 가짜 정보. 경고는 남지만 정직하게 두고, 페이지에도 "리뷰를 만들어 넣지 않았다"고 표시</td></tr>
+      </tbody>
+    </table>
+<pre data-file="ko/index.html — 추가한 JSON-LD"><code>"deliveryTime": {
+  "cutoffTime": "14:00:00+09:00",
+  "handlingTime": { "minValue": 0, "maxValue": 0, "unitCode": "DAY" },
+  "transitTime":  { "minValue": 1, "maxValue": 2, "unitCode": "DAY" }
+},
+"hasMerchantReturnPolicy": { "merchantReturnDays": 7, ... }</code></pre>
+    <p>배송기간과 반품정책을 넣고 코드를 다시 검사하니 판매자 목록에는 반품비(<code>returnFees</code>) 선택 경고 1개가 나왔습니다. 상품 페이지에 반품비 조건을 명시하지 않아 해당 값은 비워 뒀습니다.</p>
+  </div>
+
+  <div class="box think">
+    <p class="label">FAQ가 목록에 없는 이유</p>
+    <p>HTML의 FAQ 구조화 데이터는 코드 문법 검사에서 확인했습니다. 이번 Google 리치 결과 화면에는 제품 스니펫, 판매자 목록, 탐색경로가 표시됐습니다.</p>
+  </div>
+</section>
+
+<section id="s5" class="step">
+  <h2><span class="no">05</span>영어판과 현지화</h2>
+  <p><span class="who me">나</span>용어 방향 결정·확인 <span class="who ai">AI</span>번역 초안</p>
+  <p>같은 디자인으로 <code>/en/</code> 페이지를 만들고, <code>hreflang</code>(언어별 페이지 연결)으로 두 주소를 연결했습니다. 검색엔진이 같은 상품의 한국어판과 영어판임을 파악하고, 검색 언어에 맞는 페이지를 보여 주는 데 도움이 됩니다.</p>
+<pre data-file="ko·en/index.html — &lt;head&gt;"><code>&lt;link rel="alternate" hreflang="ko" href=".../ko/"&gt;
+&lt;link rel="alternate" hreflang="en" href=".../en/"&gt;
+&lt;link rel="alternate" hreflang="x-default" href=".../ko/"&gt;</code></pre>
+  <div class="pair">
+    <figure><img src="https://summerr-min.github.io/minha_portfolio/dist/projects/fitluna-seo/assets/fitluna-en-1440.png" alt="영어판 PC 화면" loading="lazy"><figcaption>영어판 PC</figcaption></figure>
+    <figure><img src="https://summerr-min.github.io/minha_portfolio/dist/projects/fitluna-seo/assets/fitluna-en-390.png" alt="영어판 모바일 화면" loading="lazy"><figcaption>영어판 모바일</figcaption></figure>
+  </div>
+  <div class="box think">
+    <p class="label">고민한 점: 번역이 아니라 현지화</p>
+    <p>한국어를 그대로 옮기면 영어권 사용자에게 어색하거나 오해가 생깁니다. 쇼핑몰 화면에만 맞추지 않고, 현지화에서 쓰는 <b>나라별 표현 방식</b>(색 이름, 통화 표기, 배송 범위, 단위)을 기준으로 정했습니다.</p>
+  </div>
+  <table>
+    <thead><tr><th>한국어</th><th>영어</th><th>이유</th></tr></thead>
+    <tbody>
+      <tr><td>스킨</td><td>Nude</td><td>영어권에서 살색 스타킹을 부르는 말. "Skin"은 색 이름으로 잘 쓰지 않음</td></tr>
+      <tr><td>팬티스타킹</td><td>Pantyhose</td><td>미국식 표현 (영국식은 Tights)</td></tr>
+      <tr><td>9,900원</td><td>₩9,900</td><td>외국 사용자에게 익숙한 "기호 + 숫자" 통화 표기</td></tr>
+      <tr><td>무료배송</td><td>Free shipping within Korea</td><td>영어 사용자는 해외일 수 있어 배송 범위를 밝힘</td></tr>
+      <tr><td>리뷰 0 / 찜</td><td>Reviews (0) / Add to wishlist</td><td>영어권 쇼핑몰에서 흔히 쓰는 표현</td></tr>
+    </tbody>
+  </table>
+  <p>확인: 영어판에 남은 한글은 언어 메뉴의 "한국어" 1곳뿐(의도한 것)이고, 이 링크에는 <code>lang="ko"</code>를 달아 화면낭독기가 한국어로 읽게 했습니다.</p>
+</section>
+
+<section id="s6" class="step">
+  <h2><span class="no">06</span>sitemap·robots</h2>
+  <p>크롤링은 검색 로봇이 페이지를 찾아 내용을 읽는 과정입니다. <code>sitemap.xml</code>에는 검색엔진에 알려 줄 페이지 주소를 담았고, <code>robots.txt</code> 예시에는 검색 로봇의 접근 범위를 적었습니다. 이 프로젝트의 사이트맵은 Google 서치 콘솔에 직접 제출했습니다.</p>
+  <div class="two">
+<pre data-file="robots.txt"><code># robots.txt
+User-agent: *
+Allow: /
+
+Sitemap: .../sitemap.xml</code></pre>
+<pre data-file="sitemap.xml"><code>&lt;!-- 사이트맵 일부 --&gt;
+&lt;url&gt;
+  &lt;loc&gt;.../ko/&lt;/loc&gt;
+  &lt;xhtml:link hreflang="en"
+    href=".../en/"/&gt;
+&lt;/url&gt;</code></pre>
+  </div>
+  <p>sitemap에도 언어판끼리 연결 정보를 넣었습니다. 주소 맨 앞으로 들어온 사람을 위해 한국어/English를 고르는 첫 화면도 만들었습니다.</p>
+</section>
+
+<section id="s7" class="step">
+  <h2><span class="no">07</span>배포 (GitHub Pages)</h2>
+  <p><span class="who me">나</span>저장소 생성·업로드·Pages 설정</p>
+  <p>개인 GitHub 저장소 <code>fitluna_seo</code>에 상품 사이트를 올리고 GitHub Pages에 공개했습니다. 업로드 전에 상품 페이지의 임시 주소를 배포 주소로 바꿨습니다.</p>
+
+  <figure><img src="https://summerr-min.github.io/minha_portfolio/dist/projects/fitluna-seo/%EA%B8%B0%EB%A1%9D/%EC%BA%A1%EC%B2%98/06_%EA%B9%83%ED%97%88%EB%B8%8C_%EC%97%85%EB%A1%9C%EB%93%9C.png" alt="저장소에 파일(index.html, ko, en, assets, robots.txt, sitemap.xml)이 올라간 목록 화면" loading="lazy" decoding="async"><figcaption>저장소에 파일(index.html, ko, en, assets, robots.txt, sitemap.xml)이 올라간 목록 화면</figcaption></figure>
+  <figure><img src="https://summerr-min.github.io/minha_portfolio/dist/projects/fitluna-seo/%EA%B8%B0%EB%A1%9D/%EC%BA%A1%EC%B2%98/06_%EA%B9%83%ED%97%88%EB%B8%8C_Pages.png" alt="Settings → Pages에서 'Your site is live at …' 주소가 뜬 화면" loading="lazy" decoding="async"><figcaption>Settings → Pages에서 'Your site is live at …' 주소가 뜬 화면</figcaption></figure>
+</section>
+
+<section id="s8" class="step">
+  <h2><span class="no">08</span>리치 결과 테스트 2차</h2>
+  <p>배포 후 구글 리치 결과 테스트의 <b>URL</b> 탭에서 한국어와 영어 상품 페이지를 검사했습니다. 두 페이지 모두 크롤링을 완료했고, 제품 스니펫·판매자 목록·탐색경로가 각각 1개씩 유효했습니다.</p>
+  <div class="two">
+    <figure><img src="https://summerr-min.github.io/minha_portfolio/dist/projects/fitluna-seo/%EA%B8%B0%EB%A1%9D/%EC%BA%A1%EC%B2%98/08_%EB%A6%AC%EC%B9%98%EA%B2%B0%EA%B3%BC_2%EC%B0%A8_%EC%A0%84%EC%B2%B4.png" alt="한국어 상품 페이지 (/ko/) · 유효한 항목 3개" loading="lazy" decoding="async"><figcaption>한국어 상품 페이지 (/ko/) · 유효한 항목 3개</figcaption></figure>
+    <figure>
+      <img src="https://summerr-min.github.io/minha_portfolio/dist/projects/fitluna-seo/%EA%B8%B0%EB%A1%9D/%EC%BA%A1%EC%B2%98/08_%EB%A6%AC%EC%B9%98%EA%B2%B0%EA%B3%BC_2%EC%B0%A8_%EC%A0%84%EC%B2%B4_en.png" alt="영어 상품 페이지의 URL 검사에서 유효한 항목 3개 감지" loading="lazy">
+      <figcaption>영어 상품 페이지 (/en/) · 유효한 항목 3개</figcaption>
+    </figure>
+  </div>
+  <div class="compare">
+    <div role="tablist" aria-label="판매자 목록 1차·2차 비교">
+      <button role="tab" id="t1" aria-controls="p1" aria-selected="true">배포 전 · 코드 검사</button>
+      <button role="tab" id="t2" aria-controls="p2" aria-selected="false" tabindex="-1">2차 · URL 검사</button>
+    </div>
+    <div role="tabpanel" id="p1" aria-labelledby="t1"><figure><img src="https://summerr-min.github.io/minha_portfolio/dist/projects/fitluna-seo/%EA%B8%B0%EB%A1%9D/%EC%BA%A1%EC%B2%98/03_%EC%BD%94%EB%93%9C%EC%9E%AC%EA%B2%80%EC%82%AC_%ED%8C%90%EB%A7%A4%EC%9E%90_%EC%9D%B4%EB%AF%B8%EC%A7%80.png" alt="배포 전 코드 검사: image URL 오류 3개" loading="lazy"><figcaption>배포 전 코드 재검사 · 이미지 주소 오류 3개</figcaption></figure></div>
+    <div role="tabpanel" id="p2" aria-labelledby="t2" hidden><figure><img src="https://summerr-min.github.io/minha_portfolio/dist/projects/fitluna-seo/%EA%B8%B0%EB%A1%9D/%EC%BA%A1%EC%B2%98/08_%EB%A6%AC%EC%B9%98%EA%B2%B0%EA%B3%BC_2%EC%B0%A8_%ED%8C%90%EB%A7%A4%EC%9E%90.png" alt="한국어 판매자 목록 상세 · 반품비(returnFees) 선택 경고" loading="lazy" decoding="async"><figcaption>한국어 판매자 목록 상세 · 반품비(returnFees) 선택 경고</figcaption></figure></div>
+  </div>
+  <table>
+    <thead><tr><th>항목</th><th>배포 전 (한국어 코드)</th><th>배포 후 (한·영 URL)</th></tr></thead>
+    <tbody>
+      <tr><td>제품 스니펫</td><td class="ok">유효 · 경고 2</td><td class="ok">각 1개 유효 · 경고 있음</td></tr>
+      <tr><td>판매자 목록</td><td class="bad">잘못됨 · 오류 3 · 경고 1</td><td class="ok">각 1개 유효 · 경고 있음</td></tr>
+      <tr><td>탐색경로</td><td class="ok">유효</td><td class="ok">각 1개 유효</td></tr>
+    </tbody>
+  </table>
+  <div class="box solve">
+    <p class="label">배포 후 URL 검사 결과</p>
+    <p>배포 전 이미지 주소 오류 3개가 있었던 판매자 목록이 배포 후에는 한·영 모두 유효로 바뀌었습니다. 한국어 판매자 목록 상세에서 반품비(<code>returnFees</code>) 누락이 선택 경고로 남아 있는 것도 확인했습니다.</p>
+  </div>
+</section>
+
+<section id="s9" class="step">
+  <h2><span class="no">09</span>서치 콘솔 등록·색인</h2>
+  <p><b>구글 서치 콘솔</b>에 배포 주소를 URL 접두어 속성으로 추가하고 HTML 파일로 소유권을 확인했습니다. 사이트맵을 제출하고 두 상품 페이지의 색인을 각각 요청했습니다. 2026년 12월 2일 URL 검사에서 한국어와 영어 페이지 모두 Google 색인이 생성된 것을 확인했습니다.</p>
+  <figure><img src="https://summerr-min.github.io/minha_portfolio/dist/projects/fitluna-seo/%EA%B8%B0%EB%A1%9D/%EC%BA%A1%EC%B2%98/09_%EC%84%9C%EC%B9%98%EC%BD%98%EC%86%94_%EC%86%8C%EC%9C%A0%ED%99%95%EC%9D%B8.png" alt="구글 서치 콘솔 · HTML 파일로 소유권 확인 완료" loading="lazy" decoding="async"><figcaption>구글 서치 콘솔 · HTML 파일로 소유권 확인 완료</figcaption></figure>
+
+  <div class="two">
+    <figure><img src="https://summerr-min.github.io/minha_portfolio/dist/projects/fitluna-seo/%EA%B8%B0%EB%A1%9D/%EC%BA%A1%EC%B2%98/09_%EC%84%9C%EC%B9%98%EC%BD%98%EC%86%94_%EC%83%89%EC%9D%B8%EC%9A%94%EC%B2%AD.png" alt="한국어 상품 페이지 (/ko/) · 색인 생성 요청됨" loading="lazy" decoding="async"><figcaption>한국어 상품 페이지 (/ko/) · 색인 생성 요청됨</figcaption></figure>
+    <figure>
+      <img src="https://summerr-min.github.io/minha_portfolio/dist/projects/fitluna-seo/%EA%B8%B0%EB%A1%9D/%EC%BA%A1%EC%B2%98/09_%EC%84%9C%EC%B9%98%EC%BD%98%EC%86%94_%EC%83%89%EC%9D%B8%EC%9A%94%EC%B2%AD_en.png" alt="영어 상품 페이지의 색인 생성 요청이 접수된 화면" loading="lazy">
+      <figcaption>영어 상품 페이지 (/en/) · 색인 생성 요청됨</figcaption>
+    </figure>
+  </div>
+  <h3>한·영 상품 페이지 색인 결과</h3>
+  <div class="two">
+    <figure><img src="https://summerr-min.github.io/minha_portfolio/dist/projects/fitluna-seo/%EA%B8%B0%EB%A1%9D/%EC%BA%A1%EC%B2%98/09_%EC%84%9C%EC%B9%98%EC%BD%98%EC%86%94_%EC%83%89%EC%9D%B8%EA%B2%B0%EA%B3%BC.png" alt="한국어 상품 페이지 (/ko/) · URL이 Google에 등록되어 있음" loading="lazy" decoding="async"><figcaption>한국어 상품 페이지 (/ko/) · URL이 Google에 등록되어 있음</figcaption></figure>
+    <figure>
+      <img src="https://summerr-min.github.io/minha_portfolio/dist/projects/fitluna-seo/%EA%B8%B0%EB%A1%9D/%EC%BA%A1%EC%B2%98/09_%EC%84%9C%EC%B9%98%EC%BD%98%EC%86%94_%EC%83%89%EC%9D%B8%EA%B2%B0%EA%B3%BC_en.png" alt="영어 상품 페이지 URL이 Google에 등록되어 있음을 확인한 화면" loading="lazy">
+      <figcaption>영어 상품 페이지 (/en/) · URL이 Google에 등록되어 있음</figcaption>
+    </figure>
+  </div>
+  <table>
+    <thead><tr><th>날짜</th><th>/ko/</th><th>/en/</th></tr></thead>
+    <tbody>
+      <tr><td>2026-12-01</td><td>색인 요청됨</td><td>색인 요청됨</td></tr>
+      <tr><td>2026-12-02</td><td class="ok">색인 생성 확인</td><td class="ok">색인 생성 확인</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section id="s10" class="step">
+  <h2><span class="no">10</span>품질 측정</h2>
+  <div class="two">
+    <figure><img src="https://summerr-min.github.io/minha_portfolio/dist/projects/fitluna-seo/%EA%B8%B0%EB%A1%9D/%EC%BA%A1%EC%B2%98/10_W3C%EA%B2%80%EC%82%AC.png" alt="한국어 상품 페이지 (/ko/) · W3C HTML 검사 오류 0개, 경고 0개" loading="lazy" decoding="async"><figcaption>한국어 상품 페이지 (/ko/) · W3C HTML 검사 오류 0개, 경고 0개</figcaption></figure>
+    <figure>
+      <img src="https://summerr-min.github.io/minha_portfolio/dist/projects/fitluna-seo/%EA%B8%B0%EB%A1%9D/%EC%BA%A1%EC%B2%98/10_W3C%EA%B2%80%EC%82%AC_en.png" alt="영어 상품 페이지 HTML 검사 결과에 오류나 경고가 없는 화면" loading="lazy">
+      <figcaption>영어 상품 페이지 (/en/) · W3C HTML 검사 오류 0개, 경고 0개</figcaption>
+    </figure>
+  </div>
+  <figure><img src="https://summerr-min.github.io/minha_portfolio/dist/projects/fitluna-seo/%EA%B8%B0%EB%A1%9D/%EC%BA%A1%EC%B2%98/10_Lighthouse.png" alt="한국어 상품 페이지 (/ko/) · 모바일 Lighthouse 첫 측정, 확장 프로그램 영향 안내 포함" loading="lazy" decoding="async"><figcaption>한국어 상품 페이지 (/ko/) · 모바일 Lighthouse 첫 측정, 확장 프로그램 영향 안내 포함</figcaption></figure>
+  <figure>
+    <img src="https://summerr-min.github.io/minha_portfolio/dist/projects/fitluna-seo/%EA%B8%B0%EB%A1%9D/%EC%BA%A1%EC%B2%98/10_Lighthouse_%EC%8B%9C%ED%81%AC%EB%A6%BF.png" alt="한국어 상품 페이지 시크릿 창 모바일 Lighthouse 결과. 성능 99점, 접근성 100점, 권장사항 96점, SEO 100점" loading="lazy">
+    <figcaption>한국어 상품 페이지 (/ko/) · 시크릿 창 모바일 Lighthouse, 코드 수정 전 기준</figcaption>
+  </figure>
+  <table>
+    <thead><tr><th>검사</th><th>결과</th></tr></thead>
+    <tbody>
+      <tr><td>W3C HTML 검사</td><td class="ok">한국어·영어 각각 오류 0개, 경고 0개</td></tr>
+      <tr><td>Lighthouse 성능</td><td>첫 측정 62점 · 시크릿 창 99점</td></tr>
+      <tr><td>Lighthouse 접근성</td><td>100점</td></tr>
+      <tr><td>Lighthouse 권장사항</td><td>첫 측정 92점 · 시크릿 창 96점</td></tr>
+      <tr><td>Lighthouse SEO</td><td>100점</td></tr>
+    </tbody>
+  </table>
+  <div class="box think">
+    <p class="label">Lighthouse 측정 환경</p>
+    <p>첫 측정에서는 확장 프로그램 영향 안내가 표시됐고, 가장 큰 콘텐츠가 표시되기까지 걸린 시간(LCP)은 9.7초였습니다. 같은 코드를 시크릿 창에서 다시 측정했을 때는 LCP가 1.6초였습니다. 이후 코드 수정 효과를 확인할 때는 시크릿 창에서 얻은 값을 기준으로 삼습니다.</p>
+  </div>
+</section>
+
+<section id="result">
+  <h2><span class="no">11</span>결과 정리</h2>
+  <table>
+    <thead><tr><th>한 것</th><th>확인 방법</th><th>결과</th></tr></thead>
+    <tbody>
+      <tr><td>JSON-LD 3종 (상품·경로·FAQ)</td><td>코드 문법 검사</td><td class="ok">통과</td></tr>
+      <tr><td>화면 FAQ = JSON-LD FAQ</td><td>코드로 자동 비교</td><td class="ok">일치 (한·영 모두)</td></tr>
+      <tr><td>리치 결과 1차</td><td>구글 리치 결과 테스트 (코드)</td><td class="bad">판매자 목록 오류 3</td></tr>
+      <tr><td>리치 결과 2차</td><td>구글 리치 결과 테스트 (URL)</td><td class="ok">유효 항목 3개씩 (한·영)</td></tr>
+      <tr><td>색인</td><td>서치 콘솔 URL 검사</td><td class="ok">한국어·영어 모두 색인 생성 확인 (2026-12-02)</td></tr>
+      <tr><td>W3C HTML 검사</td><td>Nu HTML Checker</td><td class="ok">한국어·영어 각각 오류 0개, 경고 0개</td></tr>
+      <tr><td>Lighthouse</td><td>Chrome DevTools · 모바일 · 시크릿 창</td><td>성능 99 / 접근성 100 / 권장사항 96 / SEO 100<br>LCP 1.6초</td></tr>
+
+    </tbody>
+  </table>
+</section>
+
+<section id="learn">
+  <h2><span class="no">12</span>배운 점</h2>
+  <ul>
+    <li><b>배포 전후 검사에서 확인하는 내용이 다르다는 걸 배웠습니다.</b> 코드 검사에서 발견한 이미지 주소 오류 3개는 공개 주소로 교체한 뒤, 한·영 페이지를 각각 재검사해 해결을 확인했습니다.</li>
+    <li><b>구조화 데이터는 상품 화면에 표시하는 정보와 맞췄습니다.</b> 가상 상품에 실제 후기가 없어 별점과 리뷰는 비워 두고, 검사에서 나온 선택 경고도 그대로 기록했습니다.</li>
+  </ul>
+</section>
+
+
+
+</div></div>
+<div class="wrap">
+</div>
+<footer>
+  <p>FITLUNA는 연습용 가칭 브랜드이며 가격·배송 정보는 예시입니다. 상품 이미지는 이전 포트폴리오(1편)에서 직접 만든 이미지를 재사용했습니다.</p>
+</footer>
+</div>
+
+<script>
+(function () {
+  var root = document.documentElement;
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // 진행 막대
+  var prog = document.getElementById('prog');
+  function onScroll() { var h = root.scrollHeight - root.clientHeight; prog.style.width = (h > 0 ? root.scrollTop / h * 100 : 0) + '%'; }
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+  // 목차 위치·타임라인 표시
+  var links = document.querySelectorAll('nav.toc a');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        e.target.classList.add('seen');
+        links.forEach(function (a) { var on = a.getAttribute('href') === '#' + e.target.id; a.classList.toggle('on', on); if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+      });
+    }, { rootMargin: '-30% 0px -60% 0px' });
+    document.querySelectorAll('.content > section').forEach(function (sec) { io.observe(sec); });
+    // 스크롤 등장 효과
+    if (!reduce) {
+      root.classList.add('js');
+      var rv = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); rv.unobserve(e.target); } }); }, { rootMargin: '0px 0px -8% 0px' });
+      document.querySelectorAll('.content .box, .content figure, .content table, .content .code, .content .compare').forEach(function (el) { el.classList.add('reveal'); rv.observe(el); });
+    }
+  }
+  // 비교 탭·방향키 이동
+  document.querySelectorAll('[role=tablist]').forEach(function (list) {
+    var tabs = [].slice.call(list.querySelectorAll('[role=tab]'));
+    function sel(t) {
+      tabs.forEach(function (x) { var on = x === t; x.setAttribute('aria-selected', on); x.tabIndex = on ? 0 : -1; document.getElementById(x.getAttribute('aria-controls')).hidden = !on; });
+      t.focus();
+    }
+    tabs.forEach(function (t, i) {
+      t.addEventListener('click', function () { sel(t); });
+      t.addEventListener('keydown', function (e) {
+        if (e.key === 'ArrowRight') sel(tabs[(i + 1) % tabs.length]);
+        if (e.key === 'ArrowLeft') sel(tabs[(i - 1 + tabs.length) % tabs.length]);
+      });
+    });
+  });
+  // 코드 표시·복사 버튼
+  document.querySelectorAll('pre[data-file]').forEach(function (pre) {
+    var code = pre.querySelector('code');
+    var h = code.innerHTML;
+    h = h.replace(/("[^"\n]*")(\s*:)?/g, function (m, str, colon) { return '<span class="' + (colon ? 'k' : 's') + '">' + str + '</span>' + (colon || ''); });
+    h = h.replace(/(&lt;\/?)([\w:-]+)/g, '$1<span class="t">$2</span>');
+    h = h.replace(/^(#.*)$/gm, '<span class="c">$1</span>').replace(/(&lt;!--[\s\S]*?--&gt;)/g, '<span class="c">$1</span>');
+    code.innerHTML = h;
+    var box = document.createElement('div'); box.className = 'code';
+    var head = document.createElement('div'); head.className = 'code-h';
+    head.innerHTML = '<span></span><button type="button">복사</button>';
+    head.firstChild.innerHTML = pre.dataset.file;
+    var btn = head.lastChild;
+    btn.addEventListener('click', function () {
+      if (navigator.clipboard) navigator.clipboard.writeText(code.textContent).then(function () { btn.textContent = '복사됨'; setTimeout(function () { btn.textContent = '복사'; }, 1500); });
+    });
+    pre.parentNode.insertBefore(box, pre); box.appendChild(head); box.appendChild(pre);
+  });
+})();
+</script>
+</body>
+</html>
