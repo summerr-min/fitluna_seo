@@ -6,6 +6,7 @@
 <title>FITLUNA | 한·영 상품 페이지 SEO</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <link rel="stylesheet" href="assets/portfolio/portfolio.css">
+<script src="assets/portfolio/portfolio.js" defer></script>
 </head>
 <body>
 <div class="progress" aria-hidden="true"><span id="prog"></span></div>
@@ -407,66 +408,5 @@ Sitemap: .../sitemap.xml</code></pre>
 </footer>
 </div>
 
-<script>
-(function () {
-  var root = document.documentElement;
-  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  // 진행 막대
-  var prog = document.getElementById('prog');
-  function onScroll() { var h = root.scrollHeight - root.clientHeight; prog.style.width = (h > 0 ? root.scrollTop / h * 100 : 0) + '%'; }
-  addEventListener('scroll', onScroll, { passive: true }); onScroll();
-  // 목차 위치·타임라인 표시
-  var links = document.querySelectorAll('nav.toc a');
-  if ('IntersectionObserver' in window) {
-    var io = new IntersectionObserver(function (es) {
-      es.forEach(function (e) {
-        if (!e.isIntersecting) return;
-        e.target.classList.add('seen');
-        links.forEach(function (a) { var on = a.getAttribute('href') === '#' + e.target.id; a.classList.toggle('on', on); if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
-      });
-    }, { rootMargin: '-30% 0px -60% 0px' });
-    document.querySelectorAll('.content > section').forEach(function (sec) { io.observe(sec); });
-    // 스크롤 등장 효과
-    if (!reduce) {
-      root.classList.add('js');
-      var rv = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); rv.unobserve(e.target); } }); }, { rootMargin: '0px 0px -8% 0px' });
-      document.querySelectorAll('.content .box, .content figure, .content table, .content .code, .content .compare').forEach(function (el) { el.classList.add('reveal'); rv.observe(el); });
-    }
-  }
-  // 비교 탭·방향키 이동
-  document.querySelectorAll('[role=tablist]').forEach(function (list) {
-    var tabs = [].slice.call(list.querySelectorAll('[role=tab]'));
-    function sel(t) {
-      tabs.forEach(function (x) { var on = x === t; x.setAttribute('aria-selected', on); x.tabIndex = on ? 0 : -1; document.getElementById(x.getAttribute('aria-controls')).hidden = !on; });
-      t.focus();
-    }
-    tabs.forEach(function (t, i) {
-      t.addEventListener('click', function () { sel(t); });
-      t.addEventListener('keydown', function (e) {
-        if (e.key === 'ArrowRight') sel(tabs[(i + 1) % tabs.length]);
-        if (e.key === 'ArrowLeft') sel(tabs[(i - 1 + tabs.length) % tabs.length]);
-      });
-    });
-  });
-  // 코드 표시·복사 버튼
-  document.querySelectorAll('pre[data-file]').forEach(function (pre) {
-    var code = pre.querySelector('code');
-    var h = code.innerHTML;
-    h = h.replace(/("[^"\n]*")(\s*:)?/g, function (m, str, colon) { return '<span class="' + (colon ? 'k' : 's') + '">' + str + '</span>' + (colon || ''); });
-    h = h.replace(/(&lt;\/?)([\w:-]+)/g, '$1<span class="t">$2</span>');
-    h = h.replace(/^(#.*)$/gm, '<span class="c">$1</span>').replace(/(&lt;!--[\s\S]*?--&gt;)/g, '<span class="c">$1</span>');
-    code.innerHTML = h;
-    var box = document.createElement('div'); box.className = 'code';
-    var head = document.createElement('div'); head.className = 'code-h';
-    head.innerHTML = '<span></span><button type="button">복사</button>';
-    head.firstChild.innerHTML = pre.dataset.file;
-    var btn = head.lastChild;
-    btn.addEventListener('click', function () {
-      if (navigator.clipboard) navigator.clipboard.writeText(code.textContent).then(function () { btn.textContent = '복사됨'; setTimeout(function () { btn.textContent = '복사'; }, 1500); });
-    });
-    pre.parentNode.insertBefore(box, pre); box.appendChild(head); box.appendChild(pre);
-  });
-})();
-</script>
 </body>
 </html>
