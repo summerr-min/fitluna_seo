@@ -302,6 +302,10 @@ h1 {
   color: #ff9b8a;
 }
 
+.tldr code {
+  color: var(--color-text);
+}
+
 /* 목차 배치·PC 왼쪽 고정 */
 nav.toc {
   margin: 32px 0;
